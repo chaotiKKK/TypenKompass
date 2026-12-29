@@ -41,7 +41,6 @@ android {
 
     buildTypes {
         debug {
-            // Same key as release, so a release APK can replace a debug install without losing data.
             signingConfig = if (releaseKeystoreFile != null) {
                 signingConfigs.getByName("release")
             } else {
@@ -103,6 +102,5 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 
     testImplementation("junit:junit:4.13.2")
-    // Real org.json for JVM unit tests; the android.jar version is only a stub.
     testImplementation("org.json:json:20240303")
 }
